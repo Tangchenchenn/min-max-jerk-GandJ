@@ -1,0 +1,10 @@
+robot = init_params();
+dyn_robot = init_dyn_params();
+motor_params.tau_max = [83.0, 100.0, 83.0, 100.0];
+motor_params.I_base = 2.0;
+[V_raw, w, results] = calc_vulnerability(robot, dyn_robot, motor_params, true);
+fprintf('\n实际 w = [%.4f, %.4f, %.4f, %.4f]\n', w);
+fprintf('实际 V = [%.4f, %.4f, %.4f, %.4f]\n', V_raw);
+fprintf('J_ii_max = [%.2f, %.2f, %.2f, %.2f]\n', results.J_diag_max);
+fprintf('tau_hold = [%.2f, %.2f, %.2f, %.2f]\n', results.tau_hold);
+fprintf('tau_net  = [%.2f, %.2f, %.2f, %.2f]\n', results.net_torque);
